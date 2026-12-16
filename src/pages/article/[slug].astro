@@ -26,8 +26,14 @@ const related = stories
         <p class="lede">{story.summary}</p>
         <p class="article-meta">By {story.author} · {story.location} · Updated {story.time}</p>
         <figure>
-          <div class="placeholder article-image"><Icon name="camera" /></div>
-          <figcaption class="caption">Image placeholder. Photo credit to be added by the newsroom.</figcaption>
+          {story.image ? (
+            <img class="article-photo" src={story.image} alt="" />
+          ) : (
+            <div class="placeholder article-image"><Icon name="camera" /></div>
+          )}
+          <figcaption class="caption">
+            {story.image ? "Illustrative image." : "Image placeholder. Photo credit to be added by the newsroom."}
+          </figcaption>
         </figure>
 
         <p>

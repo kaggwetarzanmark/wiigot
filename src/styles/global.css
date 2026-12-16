@@ -547,9 +547,21 @@ h2 {
   font: 13px/1.6 Archivo, sans-serif;
 }
 
+.article-body figure {
+  margin: 18px 0 6px;
+}
+
+.article-photo {
+  display: block;
+  width: 100%;
+  max-height: 480px;
+  margin-bottom: 6px;
+  object-fit: cover;
+}
+
 .article-image {
   min-height: 340px;
-  margin: 18px 0 6px;
+  margin: 0 0 6px;
 }
 
 blockquote {
