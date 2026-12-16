@@ -30,7 +30,7 @@ const opinion = getStoriesForSection(findSection("opinion")).slice(0, 4);
     <section class="hero" aria-labelledby="lead-title">
       <div class="hero-copy">
         <span class="tag">{lead.category}</span>
-        <h1 id="lead-title"><a href={`/article/${lead.slug}/`}>{lead.title}</a></h1>
+        <h1 id="lead-title" class="headline-slide"><a href={`/article/${lead.slug}/`}>{lead.title}</a></h1>
         <p>{lead.summary}</p>
         <small>{lead.time} · {lead.location}</small>
       </div>
