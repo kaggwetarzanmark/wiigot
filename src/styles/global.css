@@ -391,6 +391,56 @@ h2 {
   grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
+.opinion-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  padding: 18px 0;
+}
+
+.opinion-card {
+  display: flex;
+  min-width: 0;
+  min-height: 260px;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--red);
+  padding: 20px;
+  background: #fff;
+  box-shadow: 0 8px 22px rgba(20, 16, 16, 0.06);
+}
+
+.opinion-card:nth-child(even) {
+  border-top-color: var(--ink);
+}
+
+.opinion-author {
+  color: var(--red);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.opinion-card h3 {
+  margin: 20px 0 10px;
+  font: 700 clamp(21px, 2vw, 25px)/1.2 Newsreader, Georgia, serif;
+  overflow-wrap: anywhere;
+}
+
+.opinion-card p {
+  margin: 0 0 18px;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.opinion-read {
+  margin-top: auto;
+  color: var(--red);
+  font-size: 13px;
+  font-weight: 700;
+}
+
 .story-list {
   margin: 0;
   padding: 0;
@@ -841,6 +891,10 @@ blockquote {
     padding: 26px;
   }
 
+  .opinion-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .sponsor-band .wrap {
     grid-template-columns: 1fr;
     gap: 14px;
@@ -871,6 +925,14 @@ blockquote {
   .primary-nav {
     justify-content: flex-start;
     gap: 16px;
+  }
+
+  .opinion-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .opinion-card {
+    min-height: 0;
   }
 
   .newsletter form {

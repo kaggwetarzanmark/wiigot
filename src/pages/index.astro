@@ -100,12 +100,13 @@ const opinion = getStoriesForSection(findSection("opinion")).slice(0, 4);
         Opinion
         <a href="/opinion/">All columns</a>
       </h2>
-      <div class="columns-4">
+      <div class="opinion-grid">
         {opinion.map((story) => (
-          <article class="story-card">
-            <div class="placeholder dark"><Icon name="mic" /></div>
-            <span class="tag">{story.author}</span>
-            <h2><a href={`/article/${story.slug}/`}>{story.title}</a></h2>
+          <article class="opinion-card">
+            <span class="opinion-author">{story.author}</span>
+            <h3><a href={`/article/${story.slug}/`}>{story.title}</a></h3>
+            <p>{story.summary}</p>
+            <a class="opinion-read" href={`/article/${story.slug}/`}>Read column</a>
           </article>
         ))}
       </div>
