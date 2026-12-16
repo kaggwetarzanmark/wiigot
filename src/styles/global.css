@@ -91,7 +91,18 @@ svg {
 .mast {
   padding: 22px 0 14px;
   background: #000;
-  text-align: center;
+}
+
+.mast-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.mast-ad-space {
+  flex: 0 1 728px;
+  min-height: 90px;
 }
 
 .brand-link {
