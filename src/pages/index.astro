@@ -22,7 +22,9 @@ const opinion = getStoriesForSection(findSection("opinion")).slice(0, 4);
   <div class="breaking">
     <div class="wrap">
       <b>Breaking</b>
-      <a href={`/article/${lead.slug}/`}>{lead.title}</a>
+      <div class="breaking-ticker">
+        <a href={`/article/${lead.slug}/`}>{lead.title}</a>
+      </div>
     </div>
   </div>
 

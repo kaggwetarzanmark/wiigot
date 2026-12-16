@@ -395,9 +395,45 @@ h2 {
   font-size: 13px;
 }
 
-.breaking a {
+.breaking-ticker {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  height: 1.5em;
   overflow: hidden;
-  text-overflow: ellipsis;
+}
+
+.breaking-ticker a {
+  position: absolute;
+  top: 50%;
+  left: 100%;
+  white-space: nowrap;
+  animation: breaking-scroll 24s linear infinite;
+}
+
+.breaking-ticker:hover a,
+.breaking-ticker:focus-within a {
+  animation-play-state: paused;
+}
+
+@keyframes breaking-scroll {
+  from {
+    transform: translate(0, -50%);
+  }
+
+  to {
+    transform: translate(calc(-100% - 100vw), -50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .breaking-ticker a {
+    position: static;
+    display: block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    animation: none;
+  }
 }
 
 .content-header {
