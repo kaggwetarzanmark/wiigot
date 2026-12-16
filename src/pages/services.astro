@@ -1,0 +1,50 @@
+---
+import Icon from "../components/Icon.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { mediaServices } from "../data/news.js";
+---
+
+<BaseLayout
+  title="Media services | WIIGOT Multimedia and Communications Limited"
+  description="Video, photography, audio, reporting and media production from WIIGOT Studio."
+  active="services"
+>
+  <div class="wrap">
+    <header class="content-header">
+      <span class="tag">WIIGOT Studio</span>
+      <h1 style="margin-top: 8px; max-width: 18ch">Stories, sound and pictures for organisations</h1>
+      <p>The newsroom that publishes WIIGOT also produces media for businesses, NGOs and development programmes in Uganda.</p>
+      <a class="button" href="#how-it-works">See how projects work</a>
+    </header>
+
+    <section class="services-grid" aria-label="WIIGOT media services">
+      {mediaServices.map((service) => (
+        <article class="service-card">
+          <Icon name={service.icon} />
+          <h2>{service.title}</h2>
+          <p>{service.description}</p>
+          <ul>{service.items.map((item) => <li>{item}</li>)}</ul>
+        </article>
+      ))}
+    </section>
+
+    <section id="how-it-works">
+      <h2>How a project works</h2>
+      <div class="steps">
+        <div><b>1</b><br />Brief: tell us the goal and audience.</div>
+        <div><b>2</b><br />Plan: agree scope, timeline and team.</div>
+        <div><b>3</b><br />Produce: we film, write, record or train.</div>
+        <div><b>4</b><br />Deliver: receive the files and review the work.</div>
+      </div>
+    </section>
+  </div>
+  <section class="cta">
+    <div class="wrap">
+      <div>
+        <h2>Have a project in mind?</h2>
+        <p>Contact details can be added here when the newsroom is ready to receive enquiries.</p>
+      </div>
+      <a class="button" href="/advertise/">Explore partner options</a>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,24 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import StoryCard from "./StoryCard.astro";
+
+const { section, stories } = Astro.props;
+---
+
+<BaseLayout title={`${section.title} news | WIIGOT Multimedia and Communications Limited`} description={section.description} active={section.slug}>
+  <div class="wrap">
+    <header class="content-header">
+      <span class="tag">WIIGOT News</span>
+      <h1>{section.title}</h1>
+      <p>{section.description}</p>
+    </header>
+
+    {stories.length > 0 ? (
+      <section class="columns-3" aria-label={`${section.title} stories`}>
+        {stories.map((story) => <StoryCard story={story} />)}
+      </section>
+    ) : (
+      <p class="lede">New stories for this section will appear here.</p>
+    )}
+  </div>
+</BaseLayout>

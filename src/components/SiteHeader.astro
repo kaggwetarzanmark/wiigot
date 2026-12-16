@@ -1,0 +1,52 @@
+---
+const { active = "" } = Astro.props;
+const navItems = [
+  { label: "Latest", href: "/", key: "latest" },
+  { label: "Uganda", href: "/uganda/", key: "uganda" },
+  { label: "Northern Uganda", href: "/northern-uganda/", key: "northern-uganda" },
+  { label: "Business", href: "/business/", key: "business" },
+  { label: "Politics", href: "/politics/", key: "politics" },
+  { label: "Health", href: "/health/", key: "health" },
+  { label: "Sport", href: "/sport/", key: "sport" },
+  { label: "Services", href: "/services/", key: "services" },
+  { label: "Advertise", href: "/advertise/", key: "advertise", cta: true },
+];
+const today = new Intl.DateTimeFormat("en-UG", {
+  weekday: "long",
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+}).format(new Date());
+---
+
+<header class="site-header">
+  <div class="wrap">
+    <div class="top">
+      <span>{today}</span>
+      <span>Kampala, Gulu and nationwide</span>
+      <span>Independent stories from Uganda</span>
+    </div>
+    <div class="mast">
+      <a class="brand-link" href="/">
+        <img
+          class="brand-logo"
+          src="/images/logo%20%282%29.png"
+          alt="WIIGOT Multimedia and Communications Limited"
+          width="1536"
+          height="1024"
+        />
+      </a>
+    </div>
+    <nav class="primary-nav" aria-label="Main navigation">
+      {navItems.map((item) => (
+        <a
+          href={item.href}
+          class:list={[item.cta && "nav-cta"]}
+          aria-current={active === item.key ? "page" : undefined}
+        >
+          {item.label}
+        </a>
+      ))}
+    </nav>
+  </div>
+</header>

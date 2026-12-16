@@ -1,0 +1,5 @@
+node_modules/
+dist/
+.astro/
+.azure/requirements.json
+.playwright-mcp/

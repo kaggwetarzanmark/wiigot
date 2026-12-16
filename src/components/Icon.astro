@@ -1,0 +1,39 @@
+---
+import Book01Icon from "@hugeicons/core-free-icons/Book01Icon";
+import Camera01Icon from "@hugeicons/core-free-icons/Camera01Icon";
+import Megaphone01Icon from "@hugeicons/core-free-icons/Megaphone01Icon";
+import Mic01Icon from "@hugeicons/core-free-icons/Mic01Icon";
+import MountainIcon from "@hugeicons/core-free-icons/MountainIcon";
+import NewsIcon from "@hugeicons/core-free-icons/NewsIcon";
+import School01Icon from "@hugeicons/core-free-icons/School01Icon";
+import StarIcon from "@hugeicons/core-free-icons/StarIcon";
+import Video01Icon from "@hugeicons/core-free-icons/Video01Icon";
+
+const { name, class: className = "" } = Astro.props;
+const icons = {
+  peak: MountainIcon,
+  video: Video01Icon,
+  camera: Camera01Icon,
+  mic: Mic01Icon,
+  book: Book01Icon,
+  news: NewsIcon,
+  star: StarIcon,
+  mega: Megaphone01Icon,
+  school: School01Icon,
+};
+const icon = icons[name] ?? NewsIcon;
+const escapeAttribute = (value) => String(value)
+  .replaceAll("&", "&amp;")
+  .replaceAll('"', "&quot;")
+  .replaceAll("<", "&lt;");
+const paths = icon.map(([element, attributes]) => {
+  const serializedAttributes = Object.entries(attributes)
+    .filter(([key]) => key !== "key")
+    .map(([key, value]) => `${key.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`)}="${escapeAttribute(value)}"`)
+    .join(" ");
+
+  return `<${element} ${serializedAttributes} />`;
+}).join("");
+---
+
+<svg class={`icon ${className}`} viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false" set:html={paths}></svg>

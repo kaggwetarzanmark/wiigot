@@ -1,0 +1,78 @@
+---
+import Icon from "../../components/Icon.astro";
+import StoryCard from "../../components/StoryCard.astro";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { stories } from "../../data/news.js";
+
+export function getStaticPaths() {
+  return stories.map((story) => ({
+    params: { slug: story.slug },
+    props: { story },
+  }));
+}
+
+const { story } = Astro.props;
+const related = stories
+  .filter((item) => item.section === story.section && item.slug !== story.slug)
+  .slice(0, 2);
+---
+
+<BaseLayout title={`${story.title} | WIIGOT Multimedia and Communications Limited`} description={story.summary} active={story.section}>
+  <div class="wrap">
+    <div class="article-layout">
+      <article class="article-body">
+        <a class="tag" href={`/${story.section}/`}>{story.category}</a>
+        <h1 style="margin: 10px 0">{story.title}</h1>
+        <p class="lede">{story.summary}</p>
+        <p class="article-meta">By {story.author} · {story.location} · Updated {story.time}</p>
+        <figure>
+          <div class="placeholder article-image"><Icon name="camera" /></div>
+          <figcaption class="caption">Image placeholder. Photo credit to be added by the newsroom.</figcaption>
+        </figure>
+
+        <p>
+          This is sample article copy for the WIIGOT page design. The finished report will include verified
+          details, context and perspectives from the people directly affected by the story.
+        </p>
+        <p>
+          The newsroom can use this space to explain what happened, where it happened and why it matters
+          to readers. Names, figures and quotations should be checked against the original reporting before
+          publication.
+        </p>
+        <blockquote>
+          A verified quotation from a source can be highlighted here once the reporting is complete.
+        </blockquote>
+        <div class="facts">
+          <b>At a glance</b>
+          <ul>
+            <li>Location: {story.location}</li>
+            <li>Section: {story.category}</li>
+            <li>Reported by: {story.author}</li>
+          </ul>
+        </div>
+        <p>
+          The article closes with the latest confirmed update, what happens next and any relevant
+          information readers need to follow the story.
+        </p>
+        <div class="ad" aria-label="Advertisement placeholder">
+          <div><b>Sponsored space</b>In-article · 600 × 250</div>
+        </div>
+      </article>
+
+      <aside>
+        <div class="ad" aria-label="Advertisement placeholder">
+          <div><b>Sponsored space</b>Side rail · 300 × 600</div>
+        </div>
+        <h2 class="section-title" style="margin-top: 26px">More from {story.category}</h2>
+        <ul class="story-list">
+          {related.map((item) => (
+            <li>
+              <small>{item.time}</small>
+              <a href={`/article/${item.slug}/`}>{item.title}</a>
+            </li>
+          ))}
+        </ul>
+      </aside>
+    </div>
+  </div>
+</BaseLayout>

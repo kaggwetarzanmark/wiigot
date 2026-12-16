@@ -1,0 +1,18 @@
+---
+const { section, stories } = Astro.props;
+---
+
+<section>
+  <h2 class="section-title">
+    {section.title}
+    <a href={`/${section.slug}/`}>See all</a>
+  </h2>
+  <ul class="story-list">
+    {stories.map((story) => (
+      <li>
+        <small>{story.time}</small>
+        <a href={`/article/${story.slug}/`}>{story.title}</a>
+      </li>
+    ))}
+  </ul>
+</section>

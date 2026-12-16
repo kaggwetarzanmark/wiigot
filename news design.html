@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>WIIGOT: Broadsheet design</title>
+<meta name="claude:search" content="Broadsheet multi-page design for WIIGOT, a Ugandan digital news platform with white background and dark red and black palette. Pages: home, article, media services, and sponsor with us with ad space formats. Bloomberg-style news layout.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,800;1,6..72,500&family=Archivo:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap">
+<style>
+:root{--r1:#7a0f14;--r2:#5c0a0e;--r3:#3a0508;--ink:#141010;--mute:#5d5555;--line:#e4dddd;--wash:#f6f3f3;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:#fff;color:var(--ink);font:15px/1.5 Archivo,system-ui,sans-serif}
+a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}a:focus-visible{outline:2px solid var(--r1);outline-offset:2px}
+.i{width:1.4em;height:1.4em;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.tick{background:var(--ink);color:#fff;font:600 13px/1 Archivo}.tick .wrap{display:flex;gap:26px;padding:10px 20px;overflow-x:auto;white-space:nowrap}.tick i{font-style:normal;color:#e8b8b8;margin-left:6px}
+.mast{display:flex;align-items:center;justify-content:space-between;padding:18px 0;border-bottom:3px solid var(--r1)}
+.logo{font:800 34px Newsreader,serif;letter-spacing:-.5px;color:var(--r1)}
+nav{display:flex;gap:22px;font-weight:600;overflow-x:auto;white-space:nowrap;padding:12px 0;border-bottom:1px solid var(--line)}
+nav a.on{color:var(--r1);box-shadow:0 3px 0 var(--r1)}nav a.pill{background:var(--r1);color:#fff;padding:2px 12px;border-radius:3px;margin-left:auto}
+.ph{background:linear-gradient(135deg,var(--r2),var(--r3));color:#fff;display:grid;place-items:center;min-height:140px}.ph .i{width:44px;height:44px;opacity:.55}.ph.k{background:linear-gradient(135deg,#2a2222,var(--ink))}
+.tag{font-weight:600;color:var(--r1);font-size:13px}
+.ad{border:1px dashed #b9a9a9;background:var(--wash);color:var(--mute);display:grid;place-items:center;text-align:center;font-size:13px;padding:14px}.ad b{display:block;color:var(--r1);font-size:12px}
+h1,h2{font-family:Newsreader,serif;font-weight:800;margin:0}
+h1{font-size:clamp(32px,4.4vw,52px);line-height:1.05}h2{font-size:30px}
+.btn{display:inline-block;background:var(--r1);color:#fff;font-weight:600;padding:11px 20px;border-radius:3px}.btn.o{background:none;color:var(--r1);border:2px solid var(--r1)}
+.sec{font:700 18px "Barlow Condensed";letter-spacing:.3px;margin:0 0 10px;padding-bottom:8px;border-bottom:2px solid var(--ink)}
+.grid{display:grid;grid-template-columns:2fr 1.1fr 1fr;gap:28px;padding:26px 0}
+.it{padding:12px 0;border-bottom:1px solid var(--line)}.it a{font:600 17px/1.25 Newsreader,serif;display:block}.it small{color:var(--mute)}
+.sub{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:22px}
+.band{background:var(--wash);border-top:3px solid var(--r1);padding:30px 0;margin-top:26px}
+.sg{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:20px}
+.sv{display:flex;gap:12px;background:#fff;padding:18px}.sv h4{margin:0 0 2px;font-size:16px}.sv p{margin:0;color:var(--mute);font-size:14px}.sv .i{color:var(--r1);width:28px;height:28px;margin-top:2px}
+.art{display:grid;grid-template-columns:minmax(0,720px) 300px;gap:48px;justify-content:center;padding:30px 0}
+.art .body p{font:400 19px/1.7 Newsreader,serif;margin:0 0 20px}.art .std{font:400 22px/1.5 Newsreader,serif;color:var(--mute);margin:14px 0}
+blockquote{margin:28px 0;padding:4px 0 4px 22px;border-left:5px solid var(--r1);font:600 26px/1.3 Newsreader,serif}
+.facts{background:var(--wash);border-top:3px solid var(--ink);padding:16px 18px;margin:24px 0}.facts li{margin:6px 0}
+.hd{padding:44px 0 30px;border-bottom:1px solid var(--line)}.hd p{font:400 21px/1.5 Newsreader,serif;color:var(--mute);max-width:62ch;margin:12px 0 20px}
+.svc{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;padding:30px 0}
+.svc article{border-top:4px solid var(--r1);padding-top:14px}.svc .i{color:var(--r1);width:34px;height:34px}.svc h3{font:600 22px Newsreader,serif;margin:8px 0}.svc ul{padding-left:18px;color:var(--mute);margin:10px 0 0}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:16px}.steps div{border-top:2px solid var(--ink);padding-top:10px}.steps b{font:700 22px "Barlow Condensed";color:var(--r1)}
+.cta{background:var(--r1);color:#fff;padding:36px 0;margin-top:20px}.cta .wrap{display:flex;gap:24px;justify-content:space-between;align-items:center;flex-wrap:wrap}.cta .btn{background:#fff;color:var(--r1)}
+.slots{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;padding:30px 0}.slot{border:1px solid var(--line);padding:18px}.slot h3{font:600 22px Newsreader,serif;margin:12px 0 4px}.slot p{margin:0;color:var(--mute)}
+.rules{columns:2;column-gap:40px}.rules div{break-inside:avoid;padding:12px 0;border-bottom:1px solid var(--line)}
+footer{background:var(--ink);color:#cfc4c4;padding:30px 0;font-size:13px;margin-top:40px}footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.pg{display:none}.pg.on{display:block}
+@media(prefers-reduced-motion:no-preference){.pg.on{animation:f .35s ease}}@keyframes f{from{opacity:0}}
+@media(max-width:900px){.grid,.sub,.sg,.art,.svc,.steps,.slots{grid-template-columns:1fr}.rules{columns:1}}
+
+.sw{position:sticky;top:0;z-index:30;background:var(--ink);color:#fff;display:flex;gap:6px;align-items:center;padding:8px 16px;flex-wrap:wrap}.sw b{margin-right:8px}
+.sw button{font:inherit;color:#fff;background:none;border:1px solid #5a4a4a;padding:5px 12px;border-radius:3px;cursor:pointer}.sw button[aria-pressed=true]{background:var(--r1);border-color:var(--r1)}
+.lg{display:inline-flex;align-items:center;gap:8px}.lg .i{width:.9em;height:.9em;stroke-width:2.2}
+.top{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--mute);padding:10px 0;border-bottom:1px solid var(--line)}
+.mastb{text-align:center;padding:22px 0 14px}.logob{font:800 clamp(48px,9vw,92px)/1 Newsreader,serif;letter-spacing:-2px;color:var(--ink)}.logob .i{width:.55em;height:.55em;color:var(--r1);stroke-width:2.4}
+.mastb small{display:block;font:italic 500 18px Newsreader,serif;color:var(--r1);margin-top:4px}
+nav.nb{justify-content:center;border-block:4px double var(--r1)}nav.nb a.pill{margin-left:0}
+.hero{display:grid;grid-template-columns:1.4fr 1fr;background:var(--ink);color:#fff;margin:28px 0}.hero .txt{padding:44px}.hero p{font:400 19px/1.5 Newsreader,serif;color:#d8cccc;max-width:52ch}.hero .tag{color:#e4a0a0}.hero .ph{min-height:320px;background:var(--r1)}
+.row4{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}.row4 h3{font:600 21px/1.2 Newsreader,serif;margin:8px 0}
+.spb{background:var(--r1);color:#fff;margin:34px 0;padding:34px 0}.spb .wrap{display:grid;grid-template-columns:auto 1fr auto;gap:26px;align-items:center}.spb .i{width:56px;height:56px}.spb h2{font-size:30px;margin-top:4px}.spb .btn{background:#fff;color:var(--r1)}
+h2.s{font-size:32px;margin:0 0 16px;border-bottom:4px double var(--r1);padding-bottom:8px}.sl2{columns:2;column-gap:40px}.sl2 .sv{padding:16px 0;border-bottom:1px solid var(--line);break-inside:avoid}
+.shell{display:block}aside.sd{background:var(--r3);color:#fff;padding:26px 20px}aside.sd .logo{color:#fff}aside.sd a.l{display:flex;gap:10px;align-items:center;padding:9px 0;color:#e9dcdc;border-bottom:1px solid #5c2226}aside.sd h5{margin:22px 0 4px;color:#d9a8a8;font-weight:600;font-size:13px}
+.srch{display:flex;gap:8px;align-items:center;border:1px solid var(--ink);padding:10px 14px;max-width:420px;color:var(--mute);margin-top:26px}
+.big{font-size:clamp(34px,5vw,64px);line-height:1;margin:26px 0 10px;max-width:16ch}.lede{font:400 20px/1.5 Newsreader,serif;color:var(--mute);max-width:60ch}
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin:26px 0}.card{border-top:4px solid var(--r1);padding-top:10px}.card h3{font:600 20px/1.25 Newsreader,serif;margin:6px 0}.card:nth-child(2){border-color:var(--ink)}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--ink);margin-bottom:20px}.tiles .sv{padding:20px;border:1px solid var(--line)}.tiles .sv:nth-child(5){background:var(--r1);color:#fff}.tiles .sv:nth-child(5) p,.tiles .sv:nth-child(5) .i{color:#f1dede}
+body[data-d=b] .hd{background:var(--ink);color:#fff;border:0;margin-top:26px;padding:44px 32px}body[data-d=b] .hd p{color:#d8cccc}body[data-d=b] .hd .tag{color:#e4a0a0}body[data-d=b] .svc article{border-top:4px double var(--r1)}body[data-d=b] .sec{border-bottom:4px double var(--r1)}
+body[data-d=c] .svc article,body[data-d=c] .slot{border:1px solid var(--line);border-top:4px solid var(--r1);padding:18px}body[data-d=c] .hd{border-bottom:4px solid var(--r1)}body[data-d=c] .wrap{padding:0 8px}
+@media(min-width:901px){body[data-d=c] .shell{grid-template-columns:250px 1fr;display:grid}body[data-d=c] aside.sd{position:sticky;top:46px;height:calc(100vh - 46px);overflow:auto}body[data-d=c] .mn{padding:12px 28px;min-width:0}body[data-d=c] .art{grid-template-columns:minmax(0,1fr)}body[data-d=c] .art aside{display:none}}
+@media(max-width:900px){.hero,.row4,.spb .wrap,.cards3,.tiles{grid-template-columns:1fr}.sl2{columns:1}.hero .txt{padding:26px}}
+
+.sec{display:flex;justify-content:space-between;align-items:baseline}.more{font:600 13px Archivo;color:var(--r1)}
+.brk{background:var(--r2);color:#fff}.brk .wrap{display:flex;gap:14px;padding:9px 20px;align-items:center;overflow:hidden;white-space:nowrap}.brk b{background:#fff;color:var(--r2);padding:1px 10px;border-radius:2px;font-size:13px}.brk a{overflow:hidden;text-overflow:ellipsis}
+.cols2,.cols3,.cols4{display:grid;gap:28px;padding:18px 0}.cols2{grid-template-columns:1fr 1fr}.cols3{grid-template-columns:repeat(3,1fr)}.cols4{grid-template-columns:repeat(4,1fr)}
+.fh{font:600 22px/1.2 Newsreader,serif;margin:10px 0 4px}.rk{display:flex;gap:12px}.rk b{font:700 24px "Barlow Condensed";color:var(--r1);min-width:20px}
+.vd{position:relative}.vd span{position:absolute;right:8px;bottom:8px;background:#000;color:#fff;font-size:12px;padding:1px 6px;border-radius:2px}.vd+a{font:600 16px/1.25 Newsreader,serif;display:block;margin-top:8px}
+.gal{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:110px 110px;gap:6px}.gal .ph{min-height:0}.gal .ph:first-child{grid-row:span 2}
+.pr{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.pr .i{color:var(--r1);width:30px;height:30px}.pr a{font:600 16px/1.25 Newsreader,serif}.pr small{color:var(--mute);display:block}
+.op{border-top:4px solid var(--ink);padding-top:10px}.op .av{width:52px;height:52px;border-radius:50%;background:var(--r2);color:#fff;display:grid;place-items:center;margin-bottom:8px}.op h3{font:600 19px/1.25 Newsreader,serif;margin:4px 0}
+.news{background:var(--wash);border-block:1px solid var(--line);margin-top:30px;padding:30px 0}.news .wrap{display:flex;gap:24px;justify-content:space-between;align-items:center;flex-wrap:wrap}.news input{font:inherit;padding:11px 14px;border:1px solid var(--ink);min-width:260px;background:#fff}.news .row{display:flex;gap:8px}.news button{border:0;cursor:pointer;font:inherit}
+.tease{background:var(--r2);color:#fff;margin:30px 0;padding:40px 0}.tease .wrap{display:grid;grid-template-columns:1fr 1.5fr;gap:40px;align-items:center}.tease p{color:#ecdcdc;font:400 19px/1.5 Newsreader,serif}.tease .btn{background:#fff;color:var(--r2)}
+.tg{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#8a3a3e}.tg a{background:var(--r2);padding:16px;display:flex;flex-direction:column;gap:8px;font-weight:600}.tg a:hover{background:var(--r3);text-decoration:none}
+.fx{background:var(--ink);color:#cfc4c4;border-top:6px solid var(--r1);margin-top:40px}.fg{display:grid;grid-template-columns:1.6fr repeat(4,1fr);gap:30px;padding:40px 20px}.fx h6{color:#fff;font:700 16px "Barlow Condensed";margin:0 0 10px}.fx a{display:block;padding:3px 0;color:#cfc4c4;font-size:14px}.fx .soc{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.fx .soc a{border:1px solid #5a4a4a;padding:4px 10px;border-radius:3px}.fb{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid #3b3030;padding:16px 20px;font-size:13px}
+body[data-d=b] .sec{border-bottom:4px double var(--r1)}body[data-d=c] section .ph{border-top:4px solid var(--r1)}
+@media(max-width:900px){.cols2,.cols3,.tease .wrap,.fg{grid-template-columns:1fr}.cols4{grid-template-columns:1fr 1fr}.tg{grid-template-columns:1fr 1fr}.gal{grid-template-columns:1fr 1fr}}
+</style></head><body data-d="b"><svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="peak" viewBox="0 0 24 24"><path d="M2 20l7-12 4 7 3-4 6 9z"/></symbol></svg><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="video" viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></symbol>
+<symbol id="camera" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+<symbol id="mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></symbol>
+<symbol id="book" viewBox="0 0 24 24"><path d="M4 5h6a2 2 0 012 2v12a2 2 0 00-2-2H4zM20 5h-6a2 2 0 00-2 2v12a2 2 0 012-2h6z"/></symbol>
+<symbol id="news" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="1"/><path d="M8 9h8M8 13h8M8 17h5"/></symbol>
+<symbol id="star" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></symbol>
+<symbol id="mega" viewBox="0 0 24 24"><path d="M3 10v4h4l8 4V6L7 10zM18 9a4 4 0 010 6"/></symbol>
+<symbol id="lang" viewBox="0 0 24 24"><path d="M4 6h9M8.5 4v2M6 6c0 4 3 7 6 8M11 6c0 3-3 6-6 8M13 20l4-9 4 9M14.5 17h5"/></symbol>
+<symbol id="school" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5zM6 11v5c3 2 9 2 12 0v-5"/></symbol>
+<symbol id="search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M16 16l4 4"/></symbol></defs></svg>
+<div class="shell"><div id="hdr"></div><div class="mn"><div id="home" class="pg"></div><div id="story" class="pg"></div><div id="services" class="pg"></div><div id="sponsor" class="pg"></div>
+<div id="ft"></div></div></div>
+<script>
+const I=n=>`<svg class="i" aria-hidden="true"><use href="#${n}"/></svg>`;
+const S=[["video","Video and documentaries","Corporate films, community stories, interviews, promos and documentaries.",["Scripting and filming","Edit, grade and subtitles","Cut-downs for social"]],
+["camera","Professional photography","Events, conferences, corporate activity and community projects.",["Same-week edited gallery","Captioned for press use","Full usage rights"]],
+["mic","Audio and voice-overs","Radio adverts, interviews and narration.",["Scripted and recorded","English and Luo voices","Broadcast-ready files"]],
+["book","Magazine production","Writing, editing, photography, design and layout for organisations.",["Editorial planning","Design and layout","Print-ready and digital"]],
+["news","News and feature reporting","News, in-depth features and human-interest stories across Uganda.",["Field reporting","Long-form features","Northern Uganda focus"]],
+["star","Sponsored success stories","The impact of businesses, organisations and development programmes.",["Interview and write-up","Labelled as sponsored","Video or photo option"]],
+["mega","Awareness campaigns","Road safety, education, health, conservation, children’s rights, GBV.",["Concept and messaging","Posters, radio, video","Community-ready formats"]],
+["lang","English–Luo translation","Scripts, interviews and awareness messages, translated and interpreted.",["Document translation","Live interpretation","Review by native speakers"]],
+["school","Media training","Journalism, photography, video and digital storytelling.",["Hands-on workshops","For teams and groups","Certificate of completion"]]];
+const N=[["Northern Uganda","Gulu traders say new market stalls have cut daily losses","12 min ago"],["Business","Coffee exporters prepare for stricter EU traceability rules","34 min ago"],["Politics","Committee weighs budget ceilings for district health units","1 hr ago"],["Health","Mobile clinics reach remote sub-counties before the dry season","2 hrs ago"],["Environment","Riverbank restoration drive enters its second year","3 hrs ago"],["Sport","Cranes name squad for the next qualifier","4 hrs ago"]];
+const ad=(l,s,h)=>`<div class="ad" style="min-height:${h}px"><div><b>${l}</b>${s}</div></div>`;
+const sv=s=>`<div class="sv">${I(s[0])}<div><h4>${s[1]}</h4><p>${s[2]}</p></div></div>`;
+const lnk=(h,t)=>`<a href="#${h}">${t}</a>`;
+
+const NAV=[["home","Latest"],["home","Uganda"],["story","Northern Uganda"],["home","Business"],["home","Politics"],["home","Health"],["home","Sport"],["services","Services"],["sponsor","Advertise"]];
+const mk=(c="")=>`<svg class="i ${c}" aria-hidden="true"><use href="#peak"/></svg>`;
+let D="a",P="home";
+const nv=cls=>`<nav class="${cls}">${NAV.map(n=>`<a href="#${n[0]}" class="${(n[0]==P&&n[0]!="home")?"on":""}${n[1]=="Advertise"&&cls!="nb"?" pill":""}">${n[1]}</a>`).join("")}</nav>`;
+const HDR={
+a:()=>`<div class="tick"><div class="wrap"><span>UGX/USD<i>sample</i></span><span>Coffee (Robusta)<i>sample</i></span><span>USE All Share<i>sample</i></span><span>Fuel, Kampala<i>sample</i></span><span>UGX/KES<i>sample</i></span></div></div><div class="wrap"><div class="mast"><a class="logo lg" href="#home">${mk()}WIIGOT</a>${I("search")}</div>${nv("")}</div>`,
+b:()=>`<div class="wrap"><div class="top"><span>Tuesday, 15 December 2026</span><span>Kampala, Gulu and nationwide</span><span>Subscribe</span></div><div class="mastb"><a class="logob" href="#home">WIIGOT</a><small>Stories from Uganda</small></div>${nv("nb")}</div>`,
+c:()=>`<aside class="sd"><a class="logo lg" href="#home">${mk()}WIIGOT</a><h5>Sections</h5>${NAV.slice(0,7).map(n=>`<a class="l" href="#${n[0]}">${n[1]}</a>`).join("")}<h5>Services</h5>${S.slice(0,5).map(s=>`<a class="l" href="#services">${I(s[0])}${s[1].split(" and ")[0]}</a>`).join("")}<a class="l" href="#services">All services</a><a class="l" href="#sponsor">Advertise</a></aside>`};
+const homeA=`<div class="wrap"><div class="grid"><div><div class="ph" style="min-height:280px">${I("news")}</div><span class="tag" style="display:block;margin-top:14px">${N[0][0]}</span><a href="#story"><h1 style="margin:10px 0">${N[0][1]}</h1></a><p style="font:400 19px/1.5 Newsreader,serif;color:var(--mute)">A sample standfirst sets the story in two lines so the lead reads quickly on any screen.</p>
+<div class="sub">${N.slice(1,4).map(n=>`<div><div class="tag">${n[0]}</div><a href="#story" style="font:600 18px/1.25 Newsreader,serif">${n[1]}</a></div>`).join("")}</div></div>
+<div><div class="sec">Latest</div>${N.slice(1).map(n=>`<div class="it"><small>${n[2]} · ${n[0]}</small><a href="#story">${n[1]}</a></div>`).join("")}</div>
+<div>${ad("Sponsored space","300 × 250",250)}<div class="sec" style="margin-top:22px">Sponsored success story</div><div class="ph k" style="min-height:110px">${I("star")}</div><p style="margin:8px 0 0"><span class="tag">Presented by a partner</span><br>How a district programme cut clinic waiting times.</p></div></div>
+${ad("Sponsored space","970 × 90 leaderboard",90)}</div>
+<div class="band"><div class="wrap"><h2>Our media services</h2><p style="margin:4px 0 0;color:var(--mute)">The team behind WIIGOT also produces stories for organisations.</p><div class="sg">${S.map(sv).join("")}</div><p>${lnk("services","See all services").replace("<a",'<a class="btn" style="margin-top:18px"')}</p></div></div>`;
+
+
+const homeB=`<div class="wrap"><div class="hero"><div class="txt"><span class="tag">${N[0][0]}</span><a href="#story"><h1 style="margin:10px 0 16px">${N[0][1]}</h1></a><p>A sample standfirst gives the reader the human angle before they commit to the full report.</p></div><div class="ph">${I("camera")}</div></div>
+<div class="row4">${N.slice(1,5).map((n,i)=>`<div><div class="ph${i%2?" k":""}" style="min-height:120px">${I(["video","mic","book","news"][i])}</div><span class="tag" style="display:block;margin-top:10px">${n[0]}</span><a href="#story"><h3>${n[1]}</h3></a><small style="color:var(--mute)">${n[2]}</small></div>`).join("")}</div></div>
+<div class="spb"><div class="wrap">${I("star")}<div><small>Sponsored success story</small><h2>How a community water programme reached 40 villages</h2></div><a class="btn" href="#story">Read the story</a></div></div>
+<div class="wrap">${ad("Sponsored space","728 × 90 leaderboard",90)}<h2 class="s" style="margin-top:34px">What we produce for clients</h2><div class="sl2">${S.map(sv).join("")}</div></div>`;
+const homeC=`<div class="wrap"><div class="srch">${I("search")}Search stories, topics and places</div><h1 class="big">${N[0][1]}</h1><p class="lede">A sample standfirst sets out why this matters to readers in the north and across the country.</p>
+<div class="cards3">${N.slice(1,4).map((n,i)=>`<div class="card"><div class="ph${i==1?" k":""}" style="min-height:110px">${I(["news","mic","video"][i])}</div><span class="tag">${n[0]}</span><a href="#story"><h3>${n[1]}</h3></a><small style="color:var(--mute)">${n[2]}</small></div>`).join("")}</div>
+${ad("Sponsored space","970 × 90 leaderboard",90)}<h2 style="margin:30px 0 12px">Sponsored success stories</h2><div class="cards3" style="margin-top:0">${[["Water","A community programme reaches 40 villages"],["Enterprise","A women’s cooperative doubles its harvest"]].map(x=>`<div class="card"><div class="ph">${I("star")}</div><span class="tag">Sponsored: ${x[0]}</span><h3>${x[1]}</h3></div>`).join("")}${ad("Sponsored space","300 × 250",150)}</div>
+<h2 style="margin:30px 0 12px">Services from the WIIGOT studio</h2><div class="tiles">${S.map(sv).join("")}</div></div>`;
+
+const T=[["Politics","Committee weighs budget ceilings for district health units","1 hr ago"],["Politics","Local councils debate a new ward boundary plan","3 hrs ago"],["Politics","MPs question the timeline for rural road funding","5 hrs ago"],["Politics","Voters’ register update opens at sub-county offices","6 hrs ago"],
+["Business","Coffee exporters prepare for stricter EU traceability rules","34 min ago"],["Business","Mobile-money agents report a busy festive season","2 hrs ago"],["Business","Shea butter makers eye new regional buyers","4 hrs ago"],["Business","Traders in Kampala watch the shilling as year ends","7 hrs ago"],
+["Northern Uganda","Gulu traders say new market stalls have cut daily losses","12 min ago"],["Northern Uganda","Lira farmers swap tips on drought-hardy seed","2 hrs ago"],["Northern Uganda","Kitgum youth group turns waste into school desks","3 hrs ago"],["Northern Uganda","Arua clinic extends evening hours for mothers","5 hrs ago"],["Northern Uganda","Pader road repairs reopen a key trading route","8 hrs ago"],
+["Health","Mobile clinics reach remote sub-counties before the dry season","2 hrs ago"],["Health","Nurses train on a new maternal care checklist","4 hrs ago"],["Health","Village health teams get fresh supplies","9 hrs ago"],
+["Environment","Riverbank restoration drive enters its second year","3 hrs ago"],["Environment","Tree nurseries expand around wetland edges","6 hrs ago"],["Environment","Fishing communities agree on seasonal limits","10 hrs ago"],
+["Sport","Cranes name squad for the next qualifier","4 hrs ago"],["Sport","League leaders edge a late win in Kampala","5 hrs ago"],["Sport","Young sprinters set new club records","8 hrs ago"],["Sport","Netball side prepares for a regional tournament","11 hrs ago"],
+["Education","Teachers retrain as schools adopt a new reading programme","5 hrs ago"],["Education","Girls’ boarding fund opens applications","7 hrs ago"],["Education","University students pitch campus clean-energy ideas","12 hrs ago"],
+["Technology","Startups test offline-first apps for rural shops","6 hrs ago"],["Technology","Radio stations try SMS call-in lines","9 hrs ago"],["Technology","Community wi-fi pilot reaches a trading centre","13 hrs ago"]];
+const byCat=c=>T.filter(t=>t[0]==c);
+const ic={Politics:"mega",Business:"news","Northern Uganda":"camera",Health:"star",Environment:"book",Sport:"video",Education:"school",Technology:"mic"};
+const sect=c=>{const a=byCat(c);return `<section><div class="sec">${c}<a class="more" href="#home">See all</a></div><div class="ph${a.length%2?"":" k"}" style="min-height:130px">${I(ic[c])}</div><a href="#story"><h3 class="fh">${a[0][1]}</h3></a><small style="color:var(--mute)">${a[0][2]}</small>${a.slice(1,4).map(n=>`<div class="it"><a href="#story">${n[1]}</a><small>${n[2]}</small></div>`).join("")}</section>`};
+const mread=()=>`<section><div class="sec">Most read</div>${T.slice(4,10).map((n,i)=>`<div class="it rk"><b>${i+1}</b><a href="#story">${n[1]}</a></div>`).join("")}</section>`;
+const brk=()=>`<div class="brk"><div class="wrap"><b>Breaking</b><a href="#story">Officials confirm a timetable for road works on the Gulu to Kampala route</a></div></div>`;
+const opin=()=>`<section><div class="sec" style="margin-top:20px">Opinion<a class="more" href="#home">All columns</a></div><div class="cols4">${["Why local radio still moves markets","What schools need before the new term","The case for cheaper rural transport","Small farms deserve bigger credit lines"].map(t=>`<div class="op"><div class="av">${I("mic")}</div><span class="tag">Columnist name</span><h3><a href="#story">${t}</a></h3></div>`).join("")}</div></section>`;
+const vid=()=>`<section><div class="sec" style="margin-top:12px">Video<a class="more" href="#home">Watch more</a></div><div class="cols4">${[["Inside a night market in Gulu","4:12"],["A day with a mobile clinic","6:40"],["Students on the new reading plan","3:05"],["Cranes training camp","2:30"]].map((v,i)=>`<div><div class="ph vd${i%2?" k":""}" style="min-height:130px">${I("video")}<span>${v[1]}</span></div><a href="#story">${v[0]}</a></div>`).join("")}</div></section>`;
+const phot=()=>`<section><div class="sec">Photo stories<a class="more" href="#home">Gallery</a></div><div class="gal">${[0,1,2,3,4].map(i=>`<div class="ph${i%2?" k":""}">${I("camera")}</div>`).join("")}</div><p style="margin:8px 0 0;color:var(--mute)">Harvest week in the north: a photo story from the fields.</p></section>`;
+const pod=()=>`<section><div class="sec">Radio and podcasts<a class="more" href="#home">Listen</a></div>${[["The Morning Brief","12 min"],["Voices of the North","28 min"],["Market Talk","18 min"],["Health Hour","22 min"]].map(p=>`<div class="pr">${I("mic")}<div><a href="#story">${p[0]}</a><small>${p[1]}</small></div></div>`).join("")}</section>`;
+const news=()=>`<div class="news"><div class="wrap"><div><h2 style="font-size:26px">Get the WIIGOT morning brief</h2><p style="margin:4px 0 0;color:var(--mute)">The day’s main stories in your inbox before 7am.</p></div><div class="row"><input aria-label="Email address" placeholder="Your email address"><button class="btn">Subscribe</button></div></div></div>`;
+const tease=()=>`<div class="tease"><div class="wrap"><div><h2 style="color:#fff">Stories and media for your organisation</h2><p>The WIIGOT studio produces video, photography, audio, magazines, campaigns and training, and translates between English and Luo.</p><a class="btn" href="#services">Explore our services</a></div><div class="tg">${S.map(x=>`<a href="#services">${I(x[0])}${x[1]}</a>`).join("")}</div></div></div>`;
+const W=x=>`<div class="wrap">${x}</div>`;
+const FT=()=>{const L=(h,a)=>`<div><h6>${h}</h6>${a.map(x=>`<a href="#${x[1]||"home"}">${x[0]}</a>`).join("")}</div>`;return `<div class="fx"><div class="wrap fg"><div><div class="logo lg" style="color:#fff">${mk()}WIIGOT</div><p style="max-width:34ch">Independent reporting and media production from Northern Uganda and across the country.</p><div class="soc">${["Facebook","X","YouTube","Instagram","WhatsApp","TikTok"].map(x=>`<a href="#home">${x}</a>`).join("")}</div></div>${L("News",["Latest","Uganda","Northern Uganda","Business","Politics","Health","Environment","Sport","Opinion"].map(x=>[x]))}${L("Services",S.map(x=>[x[1],"services"]))}${L("Company",[["About WIIGOT"],["Our newsroom"],["Careers"],["Contact us"],["Advertise","sponsor"],["Partners"]])}${L("Help and legal",["Editorial standards","Corrections","Privacy policy","Terms of use","Cookie settings","Accessibility"].map(x=>[x]))}</div><div class="wrap fb"><span>© 2026 WIIGOT. All rights reserved.</span><span>Kampala, Uganda. English and Luo.</span><span>Sample content for design review.</span></div></div>`};
+const HOME={
+a:()=>brk()+homeA.slice(0,homeA.indexOf('<div class="band">'))+W(`<div class="cols3">${sect("Business")}${sect("Politics")}${sect("Health")}</div>`+vid())+tease()+W(`<div class="cols3">${sect("Northern Uganda")}${sect("Environment")}${mread()}</div>`+opin()+`<div class="cols2">${phot()}${pod()}</div><div class="cols3">${sect("Sport")}${sect("Education")}${sect("Technology")}</div>`)+news(),
+b:()=>{const i=homeB.indexOf('<div class="spb">'),j=homeB.lastIndexOf('<div class="wrap">');return homeB.slice(0,i)+homeB.slice(i,j)+W(`<div class="cols2">${sect("Politics")}${sect("Business")}</div>`+opin()+vid())+tease()+W(`<div class="cols2">${phot()}${pod()}</div><div class="cols3">${sect("Health")}${sect("Education")}${mread()}</div>`)+news()},
+c:()=>homeC.slice(0,homeC.indexOf('<h2 style="margin:30px 0 12px">Services'))+`<div class="cols3">${sect("Northern Uganda")}${sect("Business")}${sect("Health")}</div>`+vid()+`</div>`+tease()+W(`<div class="cols3">${sect("Politics")}${sect("Sport")}${mread()}</div>`+opin()+`<div class="cols2">${phot()}${pod()}</div>`)+news()};
+story.innerHTML=`<div class="wrap"><div class="art"><div class="body"><span class="tag">${N[0][0]}</span><h1 style="margin:10px 0">${N[0][1]}</h1><p class="std">A sample standfirst explains why this story matters to readers in the north and across the country.</p>
+<p style="font-size:14px;color:var(--mute);font-family:Archivo">By the WIIGOT newsroom · Gulu · Updated 12 min ago</p><div class="ph" style="min-height:340px;margin:18px 0 6px">${I("camera")}</div><small style="color:var(--mute)">Photo caption placeholder. Credit: WIIGOT.</small>
+<p style="margin-top:22px">This is sample article text. It shows the reading width, size and spacing of a full report, set in a serif face for long reading.</p><p>A second paragraph continues the story, with space for names, places and figures once the newsroom supplies real reporting.</p>
+<blockquote>A short quote from someone in the story sits here, set apart so readers can scan it.</blockquote>
+<div class="facts"><b>Key facts</b><ul><li>Fact one, with a figure and its source</li><li>Fact two, with a date</li><li>Fact three, with a place</li></ul></div>
+${ad("Sponsored space","In-article 600 × 250",250)}<p style="margin-top:22px">The report closes with what happens next and who to contact for more.</p></div>
+<aside>${ad("Sponsored space","300 × 600",600)}<div class="sec" style="margin-top:26px">More from Northern Uganda</div>${N.slice(1,5).map(n=>`<div class="it"><small>${n[2]}</small><a href="#story">${n[1]}</a></div>`).join("")}</aside></div></div>`;
+
+services.innerHTML=`<div class="wrap"><div class="hd"><span class="tag">WIIGOT Studio</span><h1 style="margin-top:8px;max-width:18ch">Stories, sound and pictures for organisations</h1><p>The newsroom that publishes WIIGOT also produces media for businesses, NGOs and development programmes in Uganda.</p><a class="btn" href="#quote">Request a quote</a></div>
+<div class="svc">${S.map(s=>`<article>${I(s[0])}<h3>${s[1]}</h3><div style="color:var(--mute)">${s[2]}</div><ul>${s[3].map(x=>`<li>${x}</li>`).join("")}</ul></article>`).join("")}</div>
+<h2>How a project works</h2><div class="steps"><div><b>1</b><br>Brief: tell us the goal and audience</div><div><b>2</b><br>Plan: scope, timeline and team</div><div><b>3</b><br>Produce: we film, write, record or train</div><div><b>4</b><br>Deliver: files, publication and review</div></div></div>
+<div class="cta" id="quote"><div class="wrap"><div><h2>Tell us what you need made</h2><p style="margin:6px 0 0;color:#f1dede">Send a short brief and we will reply with a plan and quote.</p></div><a class="btn" href="#services">hello@example.com</a></div></div>`;
+
+sponsor.innerHTML=`<div class="wrap"><div class="hd"><span class="tag">Advertise with WIIGOT</span><h1 style="margin-top:8px;max-width:20ch">Reach readers across Uganda</h1><p>Sponsored spaces sit beside our reporting and are always labelled, so readers know who is speaking.</p><a class="btn" href="#sponsor">Request the rate card</a></div>
+<div class="slots">
+<div class="slot">${ad("Leaderboard","970 × 90",90)}<h3>Leaderboard</h3><p>Top of the home page and section pages.</p></div>
+<div class="slot">${ad("Rail","300 × 250",150)}<h3>Side rail</h3><p>Beside the latest feed and in articles.</p></div>
+<div class="slot"><div class="ph k" style="min-height:90px">${I("star")}</div><h3>Sponsored success story</h3><p>A reported story on your impact, written by our newsroom.</p></div>
+<div class="slot">${ad("In-article","600 × 250",90)}<h3>In-article</h3><p>Inside long reads, where attention is highest.</p></div>
+<div class="slot"><div class="ph" style="min-height:90px">${I("video")}</div><h3>Video and audio sponsor</h3><p>Presenting sponsor for documentaries and radio features.</p></div>
+<div class="slot"><div class="ph k" style="min-height:90px">${I("mega")}</div><h3>Campaign partner</h3><p>Fund an awareness series on health, safety or conservation.</p></div></div>
+<h2>Our sponsorship standards</h2><div class="rules" style="margin-top:12px"><div><b>Always labelled</b><br>Every sponsored item says so.</div><div><b>Editorial stays separate</b><br>Sponsors do not choose news coverage.</div><div><b>Clear reporting</b><br>Sponsors get a summary after the run.</div><div><b>Local reach</b><br>English and Luo placements available.</div></div></div>
+<div class="cta"><div class="wrap"><div><h2>Plan your placement</h2><p style="margin:6px 0 0;color:#f1dede">Rates and availability sent within two working days (placeholder).</p></div><a class="btn" href="#sponsor">hello@example.com</a></div></div>`;
+
+
+const pages=["home","story","services","sponsor"];
+function go(){D="b";let h=location.hash.slice(1);if(h=="quote")h="services";P=pages.includes(h)?h:"home";
+document.body.dataset.d=D;
+document.getElementById("hdr").innerHTML=HDR[D]();document.getElementById("ft").innerHTML=FT();document.getElementById("home").innerHTML=HOME[D]();
+pages.forEach(p=>document.getElementById(p).classList.toggle("on",p==P));
+document.querySelectorAll('a[href^="#"]').forEach(a=>{let p=a.getAttribute("href").slice(1);if(p=="quote")p="services";if(pages.includes(p))a.href="#"+p});scrollTo(0,0)}
+
+addEventListener("hashchange",go);go();
+</script></body></html>

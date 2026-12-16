@@ -1,0 +1,17 @@
+---
+import Icon from "./Icon.astro";
+
+const { story } = Astro.props;
+---
+
+<article class="story-card">
+  <a href={`/article/${story.slug}/`} aria-label={`Read: ${story.title}`}>
+    <div class="placeholder">
+      <Icon name="news" />
+    </div>
+  </a>
+  <span class="tag">{story.category}</span>
+  <h2><a href={`/article/${story.slug}/`}>{story.title}</a></h2>
+  <p class="muted">{story.summary}</p>
+  <small class="timestamp">{story.time} · {story.location}</small>
+</article>

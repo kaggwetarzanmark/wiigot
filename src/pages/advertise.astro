@@ -1,0 +1,71 @@
+---
+import Icon from "../components/Icon.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="Advertise with WIIGOT Multimedia and Communications Limited"
+  description="Explore advertising formats and sponsorship opportunities with WIIGOT."
+  active="advertise"
+>
+  <div class="wrap">
+    <header class="content-header">
+      <span class="tag">Advertise with WIIGOT</span>
+      <h1 style="margin-top: 8px; max-width: 20ch">Reach readers across Uganda</h1>
+      <p>Sponsored spaces sit beside our reporting and are always labelled, so readers know who is speaking.</p>
+      <a class="button" href="#formats">Explore placements</a>
+    </header>
+
+    <section class="ad-slots" id="formats" aria-label="Advertising formats">
+      <article class="ad-slot">
+        <div class="ad"><div><b>Leaderboard</b>970 × 90</div></div>
+        <h2>Leaderboard</h2>
+        <p>Top of the home page and section pages.</p>
+      </article>
+      <article class="ad-slot">
+        <div class="ad"><div><b>Side rail</b>300 × 250</div></div>
+        <h2>Side rail</h2>
+        <p>Beside latest feeds and on article pages.</p>
+      </article>
+      <article class="ad-slot">
+        <div class="placeholder"><Icon name="star" /></div>
+        <h2>Sponsored success story</h2>
+        <p>A reported story about your work, clearly identified as sponsored content.</p>
+      </article>
+      <article class="ad-slot">
+        <div class="ad"><div><b>In-article</b>600 × 250</div></div>
+        <h2>In-article placement</h2>
+        <p>A placement within long reads and feature stories.</p>
+      </article>
+      <article class="ad-slot">
+        <div class="placeholder"><Icon name="video" /></div>
+        <h2>Video and audio sponsor</h2>
+        <p>Presenting sponsorship for documentaries and radio features.</p>
+      </article>
+      <article class="ad-slot">
+        <div class="placeholder dark"><Icon name="mega" /></div>
+        <h2>Campaign partner</h2>
+        <p>Support an awareness series on health, safety or conservation.</p>
+      </article>
+    </section>
+
+    <section>
+      <h2>Our sponsorship standards</h2>
+      <div class="rules">
+        <div><b>Always labelled</b><br />Every sponsored item is clearly identified.</div>
+        <div><b>Editorial stays separate</b><br />Sponsors do not choose news coverage.</div>
+        <div><b>Clear reporting</b><br />Partners receive an agreed summary after a campaign.</div>
+        <div><b>Local reach</b><br />English and Luo placements are available.</div>
+      </div>
+    </section>
+  </div>
+  <section class="cta">
+    <div class="wrap">
+      <div>
+        <h2>Plan a placement</h2>
+        <p>Advertising rates and contact details can be added here.</p>
+      </div>
+      <a class="button" href="/services/">Explore WIIGOT Studio</a>
+    </div>
+  </section>
+</BaseLayout>

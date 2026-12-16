@@ -1,0 +1,15 @@
+---
+import SectionPage from "../components/SectionPage.astro";
+import { getStoriesForSection, sections } from "../data/news.js";
+
+export function getStaticPaths() {
+  return sections.map((section) => ({
+    params: { section: section.slug },
+    props: { section, stories: getStoriesForSection(section) },
+  }));
+}
+
+const { section, stories } = Astro.props;
+---
+
+<SectionPage section={section} stories={stories} />

@@ -1,0 +1,132 @@
+---
+import Icon from "../components/Icon.astro";
+import SectionList from "../components/SectionList.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { getStoriesForSection, mediaServices, sections, stories } from "../data/news.js";
+
+const lead = stories[0];
+const latest = stories.slice(1, 7);
+const findSection = (slug) => sections.find((section) => section.slug === slug);
+const business = getStoriesForSection(findSection("business")).slice(0, 3);
+const politics = getStoriesForSection(findSection("politics")).slice(0, 3);
+const health = getStoriesForSection(findSection("health")).slice(0, 3);
+const north = getStoriesForSection(findSection("northern-uganda")).slice(0, 3);
+const environment = getStoriesForSection(findSection("environment")).slice(0, 3);
+const sport = getStoriesForSection(findSection("sport")).slice(0, 3);
+const education = getStoriesForSection(findSection("education")).slice(0, 3);
+const technology = getStoriesForSection(findSection("technology")).slice(0, 3);
+const opinion = getStoriesForSection(findSection("opinion")).slice(0, 4);
+---
+
+<BaseLayout title="WIIGOT Multimedia and Communications Limited — Stories from Uganda" description="Independent reporting and the latest news from Uganda." active="latest">
+  <div class="breaking">
+    <div class="wrap">
+      <b>Breaking</b>
+      <a href={`/article/${lead.slug}/`}>{lead.title}</a>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <section class="hero" aria-labelledby="lead-title">
+      <div class="hero-copy">
+        <span class="tag">{lead.category}</span>
+        <h1 id="lead-title"><a href={`/article/${lead.slug}/`}>{lead.title}</a></h1>
+        <p>{lead.summary}</p>
+        <small>{lead.time} · {lead.location}</small>
+      </div>
+      <a class="placeholder" href={`/article/${lead.slug}/`} aria-label={`Read: ${lead.title}`}>
+        <Icon name="camera" />
+      </a>
+    </section>
+
+    <section class="row4" aria-label="Top stories">
+      {latest.slice(0, 4).map((story) => (
+        <article>
+          <a class="placeholder" href={`/article/${story.slug}/`} aria-label={`Read: ${story.title}`}>
+            <Icon name="news" />
+          </a>
+          <span class="tag">{story.category}</span>
+          <h2><a href={`/article/${story.slug}/`}>{story.title}</a></h2>
+          <small class="timestamp">{story.time}</small>
+        </article>
+      ))}
+    </section>
+
+    <div class="sponsor-band">
+      <div class="wrap">
+        <Icon name="star" />
+        <div>
+          <small>Sponsored success story</small>
+          <h2>How a community water programme reached 40 villages</h2>
+        </div>
+        <a class="button" href="/advertise/">Explore sponsorship</a>
+      </div>
+    </div>
+
+    <div class="ad" aria-label="Advertisement placeholder">
+      <div><b>Sponsored space</b>Leaderboard · 728 × 90</div>
+    </div>
+
+    <div class="columns-3">
+      <SectionList section={findSection("business")} stories={business} />
+      <SectionList section={findSection("politics")} stories={politics} />
+      <SectionList section={findSection("health")} stories={health} />
+    </div>
+
+    <div class="columns-2">
+      <SectionList section={findSection("northern-uganda")} stories={north} />
+      <SectionList section={findSection("environment")} stories={environment} />
+    </div>
+
+    <div class="columns-3">
+      <SectionList section={findSection("sport")} stories={sport} />
+      <SectionList section={findSection("education")} stories={education} />
+      <SectionList section={findSection("technology")} stories={technology} />
+    </div>
+
+    <section>
+      <h2 class="section-title">
+        Opinion
+        <a href="/opinion/">All columns</a>
+      </h2>
+      <div class="columns-4">
+        {opinion.map((story) => (
+          <article class="story-card">
+            <div class="placeholder dark"><Icon name="mic" /></div>
+            <span class="tag">{story.author}</span>
+            <h2><a href={`/article/${story.slug}/`}>{story.title}</a></h2>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="band">
+      <h2>WIIGOT Studio</h2>
+      <p class="muted">Stories, sound and pictures for organisations across Uganda.</p>
+      <div class="columns-3">
+        {mediaServices.slice(0, 3).map((service) => (
+          <article class="service-card">
+            <Icon name={service.icon} />
+            <h2>{service.title}</h2>
+            <p>{service.description}</p>
+          </article>
+        ))}
+      </div>
+      <a class="button" href="/services/">See all media services</a>
+    </section>
+
+    <section class="newsletter" id="newsletter">
+      <div class="wrap">
+        <div>
+          <h2>Get the WIIGOT morning brief</h2>
+          <p>The day's main stories in your inbox before 7am.</p>
+        </div>
+        <div class="newsletter-form">
+          <label class="sr-only" for="newsletter-email">Email address</label>
+          <input id="newsletter-email" type="email" placeholder="Your email address" />
+          <button class="button" type="button" disabled>Subscribe</button>
+        </div>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
