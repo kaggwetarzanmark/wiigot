@@ -4,6 +4,7 @@ export const stories = [
     category: "Northern Uganda",
     section: "northern-uganda",
     title: "Gulu traders say new market stalls have cut daily losses",
+    image: "/images/gulu-market-stalls.jpg",
     time: "12 min ago",
     summary: "Traders describe how improved stalls are changing their daily work and protecting goods during the rainy season.",
     author: "WIIGOT newsroom",

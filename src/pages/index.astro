@@ -29,16 +29,18 @@ const opinion = getStoriesForSection(findSection("opinion")).slice(0, 4);
   </div>
 
   <div class="wrap">
-    <section class="hero" aria-labelledby="lead-title">
+    <section
+      class="hero"
+      aria-labelledby="lead-title"
+      style={`--hero-image: url("${lead.image}")`}
+    >
       <div class="hero-copy">
         <span class="tag">{lead.category}</span>
         <h1 id="lead-title" class="headline-slide"><a href={`/article/${lead.slug}/`}>{lead.title}</a></h1>
         <p>{lead.summary}</p>
         <small>{lead.time} · {lead.location}</small>
       </div>
-      <a class="placeholder" href={`/article/${lead.slug}/`} aria-label={`Read: ${lead.title}`}>
-        <Icon name="camera" />
-      </a>
+      <span class="hero-image-note">Illustrative image</span>
     </section>
 
     <section class="row4" aria-label="Top stories">
