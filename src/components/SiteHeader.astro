@@ -11,19 +11,11 @@ const navItems = [
   { label: "Services", href: "/services/", key: "services" },
   { label: "Advertise", href: "/advertise/", key: "advertise", cta: true },
 ];
-const today = new Intl.DateTimeFormat("en-UG", {
-  weekday: "long",
-  day: "numeric",
-  month: "long",
-  year: "numeric",
-}).format(new Date());
 ---
 
 <header class="site-header">
   <div class="wrap">
-    <div class="top">
-      <span>{today}</span>
-      <span>Kampala, Gulu and nationwide</span>
+    <div class="top top-single">
       <span>Independent stories from Uganda</span>
     </div>
     <div class="mast">

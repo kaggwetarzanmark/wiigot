@@ -84,6 +84,10 @@ svg {
   font-size: 13px;
 }
 
+.top-single {
+  justify-content: center;
+}
+
 .mast {
   padding: 22px 0 14px;
   text-align: center;
