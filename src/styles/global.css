@@ -100,7 +100,7 @@ svg {
 }
 
 .brand-logo {
-  width: clamp(180px, 22vw, 280px);
+  width: clamp(90px, 11vw, 140px);
   height: auto;
   object-fit: contain;
 }
