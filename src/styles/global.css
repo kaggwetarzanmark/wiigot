@@ -449,6 +449,7 @@ h2 {
 }
 
 .story-card {
+  min-width: 0;
   border-top: 4px solid var(--red);
   padding-top: 10px;
 }
@@ -472,6 +473,7 @@ h2 {
   margin: 6px 0;
   font-size: 21px;
   line-height: 1.25;
+  overflow-wrap: anywhere;
 }
 
 .breaking {
@@ -644,6 +646,7 @@ blockquote {
 }
 
 .service-card {
+  min-width: 0;
   border-top: 4px solid var(--red);
   padding-top: 14px;
 }
@@ -658,12 +661,17 @@ blockquote {
 .ad-slot h2 {
   margin: 8px 0;
   font-size: 22px;
+  overflow-wrap: anywhere;
 }
 
 .service-card p,
 .service-card ul,
 .ad-slot p {
   color: var(--muted);
+}
+
+.service-card p {
+  overflow-wrap: anywhere;
 }
 
 .steps {
@@ -826,7 +834,7 @@ blockquote {
   .ad-slots,
   .steps,
   .footer-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .hero-copy {
