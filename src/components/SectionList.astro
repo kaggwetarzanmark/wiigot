@@ -10,8 +10,16 @@ const { section, stories } = Astro.props;
   <ul class="story-list">
     {stories.map((story) => (
       <li>
-        <small>{story.time}</small>
-        <a href={`/article/${story.slug}/`}>{story.title}</a>
+        {story.image && (
+          <a class="story-thumb" href={`/article/${story.slug}/`} aria-label={`Read: ${story.title}`}>
+            <img src={story.image} alt="" loading="lazy" />
+            <span>Illustrative image</span>
+          </a>
+        )}
+        <div class="story-list-copy">
+          <small>{story.time}</small>
+          <a href={`/article/${story.slug}/`}>{story.title}</a>
+        </div>
       </li>
     ))}
   </ul>
