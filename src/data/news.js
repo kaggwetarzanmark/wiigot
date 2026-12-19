@@ -367,6 +367,11 @@ export const sections = [
     description: "Health services, community wellbeing and public health.",
   },
   {
+    slug: "tourism",
+    title: "Tourism",
+    description: "Destinations, travel and tourism stories from across Uganda.",
+  },
+  {
     slug: "environment",
     title: "Environment",
     description: "Climate, conservation and the communities connected to them.",
