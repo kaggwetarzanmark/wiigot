@@ -44,7 +44,7 @@ const categoryFeatures = ["politics", "business", "health"]
           <h1 class="hero-title"><a href={`/article/${lead.slug}/`}>{lead.title}</a></h1>
           <p class="dek">{lead.summary}</p>
           <div class="byline">
-            <span class="byline-mark" aria-hidden="true">W</span>
+            <span class="byline-mark" aria-hidden="true"><Icon name="news" /></span>
             <span>By <strong>{lead.author}</strong></span>
             <span aria-hidden="true">·</span>
             <span>{lead.location}</span>
@@ -56,7 +56,7 @@ const categoryFeatures = ["politics", "business", "health"]
         <aside class="hero-side" aria-labelledby="headline-heading">
           <div class="side-heading">
             <h2 id="headline-heading">Today's headlines</h2>
-            <a href="/uganda/">View all ↗</a>
+            <a href="/uganda/">View all <Icon name="arrow-up-right" class="action-icon" /></a>
           </div>
           {sideHeadlines.map((story) => (
             <article class="side-story">
@@ -77,7 +77,7 @@ const categoryFeatures = ["politics", "business", "health"]
         <div>
           <div class="section-head">
             <h2>Latest stories</h2>
-            <a class="view-all" href="/uganda/">Explore all stories ↗</a>
+            <a class="view-all" href="/uganda/">Explore all stories <Icon name="arrow-up-right" class="action-icon" /></a>
           </div>
           <div class="news-grid">
             {latestStories.map((story) => (
@@ -93,7 +93,7 @@ const categoryFeatures = ["politics", "business", "health"]
             ))}
           </div>
           <div class="more-stories">
-            <a href="/uganda/">More stories <span aria-hidden="true">↗</span></a>
+            <a href="/uganda/">More stories <Icon name="arrow-up-right" class="action-icon" /></a>
           </div>
         </div>
 
@@ -114,7 +114,7 @@ const categoryFeatures = ["politics", "business", "health"]
             <span class="eyebrow">The WIIGOT briefing</span>
             <h3>Stay informed.</h3>
             <p>Get in touch with our newsroom for independent stories and updates from across Uganda.</p>
-            <a class="newsletter-link" href="/services/">Connect with WIIGOT ↗</a>
+            <a class="newsletter-link" href="/services/">Connect with WIIGOT <Icon name="arrow-up-right" class="action-icon" /></a>
           </div>
         </aside>
       </section>
@@ -155,7 +155,7 @@ const categoryFeatures = ["politics", "business", "health"]
       <section class="front-opinion">
         <div class="section-head">
           <h2>Opinion</h2>
-          <a class="view-all" href="/opinion/">All columns ↗</a>
+          <a class="view-all" href="/opinion/">All columns <Icon name="arrow-up-right" class="action-icon" /></a>
         </div>
         <div class="opinion-grid">
           {opinion.map((story) => (
@@ -163,7 +163,7 @@ const categoryFeatures = ["politics", "business", "health"]
               <span class="opinion-author">{story.author}</span>
               <h3><a href={`/article/${story.slug}/`}>{story.title}</a></h3>
               <p>{story.summary}</p>
-              <a class="opinion-read" href={`/article/${story.slug}/`}>Read column ↗</a>
+              <a class="opinion-read" href={`/article/${story.slug}/`}>Read column <Icon name="arrow-up-right" class="action-icon" /></a>
             </article>
           ))}
         </div>
@@ -181,7 +181,7 @@ const categoryFeatures = ["politics", "business", "health"]
             </article>
           ))}
         </div>
-        <a class="view-all" href="/services/">Explore media services ↗</a>
+        <a class="view-all" href="/services/">Explore media services <Icon name="arrow-up-right" class="action-icon" /></a>
       </section>
     </div>
   </div>

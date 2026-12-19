@@ -1,4 +1,6 @@
 ---
+import Icon from "./Icon.astro";
+
 const { active = "" } = Astro.props;
 const navItems = [
   { label: "Latest", href: "/", key: "latest" },
@@ -37,7 +39,8 @@ const navItems = [
   <div class="nav-shell">
     <div class="wrap nav">
       <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav" data-menu-toggle>
-        <span aria-hidden="true">☰</span>
+        <span data-menu-open><Icon name="menu" /></span>
+        <span data-menu-close hidden><Icon name="close" /></span>
       </button>
       <nav class="primary-nav" id="primary-nav" aria-label="Main navigation" data-menu>
         {navItems.map((item) => (
@@ -50,7 +53,7 @@ const navItems = [
           </a>
         ))}
       </nav>
-      <a class="nav-subscribe" href="/#newsletter">Subscribe <span aria-hidden="true">↗</span></a>
+      <a class="nav-subscribe" href="/#newsletter">Subscribe <Icon name="arrow-up-right" class="action-icon" /></a>
     </div>
   </div>
 </header>
@@ -58,17 +61,25 @@ const navItems = [
 <script>
   const menuButton = document.querySelector<HTMLButtonElement>("[data-menu-toggle]");
   const menu = document.querySelector<HTMLElement>("[data-menu]");
+  const openIcon = menuButton?.querySelector<HTMLElement>("[data-menu-open]");
+  const closeIcon = menuButton?.querySelector<HTMLElement>("[data-menu-close]");
 
   if (menuButton && menu) {
     menuButton.addEventListener("click", () => {
       const isExpanded = menuButton.getAttribute("aria-expanded") === "true";
       menuButton.setAttribute("aria-expanded", String(!isExpanded));
+      menuButton.setAttribute("aria-label", isExpanded ? "Open menu" : "Close menu");
+      if (openIcon) openIcon.hidden = !isExpanded;
+      if (closeIcon) closeIcon.hidden = isExpanded;
       menu.classList.toggle("is-open", !isExpanded);
     });
 
     menu.addEventListener("click", (event) => {
       if (event.target instanceof Element && event.target.closest("a")) {
         menuButton.setAttribute("aria-expanded", "false");
+        menuButton.setAttribute("aria-label", "Open menu");
+        if (openIcon) openIcon.hidden = false;
+        if (closeIcon) closeIcon.hidden = true;
         menu.classList.remove("is-open");
       }
     });

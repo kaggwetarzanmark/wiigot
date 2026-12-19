@@ -345,6 +345,16 @@ h2 {
   cursor: pointer;
 }
 
+.menu-btn .icon {
+  width: 22px;
+  height: 22px;
+}
+
+.action-icon {
+  width: 13px;
+  height: 13px;
+}
+
 .button:hover {
   text-decoration: none;
   background: var(--red-dark);
@@ -437,6 +447,9 @@ h2 {
 }
 
 .opinion-read {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
   margin-top: auto;
   color: var(--red);
   font-size: 13px;
@@ -1068,7 +1081,10 @@ blockquote {
 }
 
 .nav-subscribe {
+  display: inline-flex;
   flex: none;
+  align-items: center;
+  gap: 7px;
   border: 1px solid var(--red);
   padding: 10px 14px;
   background: var(--red);
@@ -1264,6 +1280,11 @@ blockquote {
   font: 700 12px var(--serif);
 }
 
+.byline-mark .icon {
+  width: 15px;
+  height: 15px;
+}
+
 .hero-side {
   border-left: 1px solid var(--line);
   padding-left: 28px;
@@ -1289,6 +1310,9 @@ blockquote {
 
 .side-heading > a,
 .view-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
   flex: none;
   color: var(--red);
   font-size: 10px;
@@ -1512,7 +1536,9 @@ blockquote {
 }
 
 .newsletter-link {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
   border: 1px solid #fff;
   padding: 10px 12px;
   color: #fff;
