@@ -1615,16 +1615,51 @@ blockquote {
 .opinion-feature {
   display: flex;
   min-width: 0;
-  min-height: 390px;
   flex-direction: column;
   align-items: flex-start;
   border-left: 4px solid var(--red);
-  padding: clamp(24px, 4vw, 42px);
+  overflow: hidden;
   background: var(--wash);
 }
 
+.opinion-feature-image {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 190px;
+  overflow: hidden;
+  background: #332b29;
+}
+
+.opinion-feature-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.opinion-feature-image span {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  padding: 3px 6px;
+  background: rgba(0, 0, 0, 0.68);
+  color: #fff;
+  font-size: 9px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.opinion-feature-copy {
+  display: flex;
+  min-height: 300px;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: clamp(24px, 4vw, 38px);
+}
+
 .opinion-feature-label {
-  margin-bottom: 34px;
+  margin-bottom: 24px;
   color: var(--red);
   font-size: 10px;
   font-weight: 800;
@@ -1811,7 +1846,7 @@ blockquote {
   }
 
   .opinion-feature {
-    min-height: 320px;
+    min-height: 0;
   }
 
   .studio-intro {
@@ -1838,6 +1873,10 @@ blockquote {
   }
 
   .opinion-feature {
+    min-height: 0;
+  }
+
+  .opinion-feature-copy {
     min-height: 0;
     padding: 22px;
   }

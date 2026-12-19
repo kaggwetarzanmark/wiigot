@@ -303,6 +303,7 @@ export const stories = [
     category: "Opinion",
     section: "opinion",
     title: "Why local radio still moves markets",
+    image: "/images/opinion-radio-studio.jpg",
     time: "Today",
     summary: "A columnist considers the continuing influence of local radio on commerce and community life.",
     author: "WIIGOT columnist",

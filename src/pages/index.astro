@@ -156,13 +156,19 @@ const categoryFeatures = ["politics", "business", "health"]
         <div class="opinion-layout">
           {opinion[0] && (
             <article class="opinion-feature">
-              <span class="opinion-feature-label">Featured column</span>
-              <span class="opinion-author">{opinion[0].author}</span>
-              <h3><a href={`/article/${opinion[0].slug}/`}>{opinion[0].title}</a></h3>
-              <p>{opinion[0].summary}</p>
-              <a class="opinion-read" href={`/article/${opinion[0].slug}/`}>
-                Read column <Icon name="arrow-up-right" class="action-icon" />
+              <a class="opinion-feature-image" href={`/article/${opinion[0].slug}/`} aria-label={`Read: ${opinion[0].title}`}>
+                <img src={opinion[0].image} alt="" loading="lazy" />
+                <span>Illustrative image</span>
               </a>
+              <div class="opinion-feature-copy">
+                <span class="opinion-feature-label">Featured column</span>
+                <span class="opinion-author">{opinion[0].author}</span>
+                <h3><a href={`/article/${opinion[0].slug}/`}>{opinion[0].title}</a></h3>
+                <p>{opinion[0].summary}</p>
+                <a class="opinion-read" href={`/article/${opinion[0].slug}/`}>
+                  Read column <Icon name="arrow-up-right" class="action-icon" />
+                </a>
+              </div>
             </article>
           )}
           <div class="opinion-aside">
