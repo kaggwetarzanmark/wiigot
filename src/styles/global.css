@@ -826,8 +826,8 @@ blockquote {
 .footer {
   margin-top: 40px;
   border-top: 6px solid var(--red);
-  background: var(--ink);
-  color: #cfc4c4;
+  background: #d6d3d3;
+  color: #3c3737;
 }
 
 .footer-grid {
@@ -839,14 +839,14 @@ blockquote {
 
 .footer h2 {
   margin: 0 0 10px;
-  color: #fff;
+  color: var(--ink);
   font: 700 16px "Barlow Condensed", sans-serif;
 }
 
 .footer a {
   display: block;
   padding: 3px 0;
-  color: #cfc4c4;
+  color: #4a4141;
   font-size: 14px;
 }
 
@@ -865,7 +865,7 @@ blockquote {
   justify-content: space-between;
   gap: 12px;
   flex-wrap: wrap;
-  border-top: 1px solid #3b3030;
+  border-top: 1px solid #b8b3b3;
   padding: 16px 20px;
   font-size: 13px;
 }
