@@ -14,12 +14,13 @@ const navItems = [
 ---
 
 <header class="site-header">
-  <div class="wrap">
-    <div class="top top-single">
-      <span>Independent stories from Uganda</span>
+  <div class="topline">
+    <div class="wrap topline-inner">
+      <span><i class="live-dot" aria-hidden="true"></i>Independent stories from Uganda</span>
+      <span class="topline-edition">East Africa edition</span>
     </div>
   </div>
-  <div class="mast">
+  <div class="masthead">
     <div class="wrap mast-inner">
       <a class="brand-link" href="/">
         <img
@@ -30,20 +31,46 @@ const navItems = [
           height="812"
         />
       </a>
-      <div class="mast-ad-space" aria-hidden="true"></div>
+      <div class="mast-ad-space" aria-label="Advertisement space"></div>
     </div>
   </div>
-  <div class="wrap">
-    <nav class="primary-nav" aria-label="Main navigation">
-      {navItems.map((item) => (
-        <a
-          href={item.href}
-          class:list={[item.cta && "nav-cta"]}
-          aria-current={active === item.key ? "page" : undefined}
-        >
-          {item.label}
-        </a>
-      ))}
-    </nav>
+  <div class="nav-shell">
+    <div class="wrap nav">
+      <button class="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav" data-menu-toggle>
+        <span aria-hidden="true">☰</span>
+      </button>
+      <nav class="primary-nav" id="primary-nav" aria-label="Main navigation" data-menu>
+        {navItems.map((item) => (
+          <a
+            href={item.href}
+            class:list={[item.cta && "nav-cta"]}
+            aria-current={active === item.key ? "page" : undefined}
+          >
+            {item.label}
+          </a>
+        ))}
+      </nav>
+      <a class="nav-subscribe" href="/#newsletter">Subscribe <span aria-hidden="true">↗</span></a>
+    </div>
   </div>
 </header>
+
+<script>
+  const menuButton = document.querySelector<HTMLButtonElement>("[data-menu-toggle]");
+  const menu = document.querySelector<HTMLElement>("[data-menu]");
+
+  if (menuButton && menu) {
+    menuButton.addEventListener("click", () => {
+      const isExpanded = menuButton.getAttribute("aria-expanded") === "true";
+      menuButton.setAttribute("aria-expanded", String(!isExpanded));
+      menu.classList.toggle("is-open", !isExpanded);
+    });
+
+    menu.addEventListener("click", (event) => {
+      if (event.target instanceof Element && event.target.closest("a")) {
+        menuButton.setAttribute("aria-expanded", "false");
+        menu.classList.remove("is-open");
+      }
+    });
+  }
+</script>

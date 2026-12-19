@@ -15,40 +15,46 @@ const newsLinks = [
 ---
 
 <footer class="footer">
-  <div class="wrap footer-grid">
-    <div>
-      <a class="footer-brand" href="/">
-        <img
-          class="footer-brand-logo"
-          src="/images/logo12.png"
-          alt="WIIGOT Multimedia and Communications Limited"
-          width="1938"
-          height="812"
-        />
-      </a>
-      <p>WIIGOT Multimedia and Communications Limited provides independent reporting and media production across Uganda.</p>
-      <p class="muted">Follow WIIGOT: Facebook · X · YouTube · Instagram</p>
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-about">
+        <a class="footer-brand" href="/">
+          <img
+            class="footer-brand-logo"
+            src="/images/logo12.png"
+            alt="WIIGOT Multimedia and Communications Limited"
+            width="1938"
+            height="812"
+          />
+        </a>
+        <p>Independent journalism for Uganda. We bring context and perspective to the stories shaping our communities.</p>
+      </div>
+      <div>
+        <h2>News</h2>
+        <div class="footer-links">
+          {newsLinks.map(([label, href]) => <a href={href}>{label}</a>)}
+        </div>
+      </div>
+      <div>
+        <h2>WIIGOT Studio</h2>
+        <div class="footer-links">
+          <a href="/services/">Media services</a>
+          <a href="/advertise/">Advertising</a>
+        </div>
+      </div>
+      <div>
+        <h2>Stay connected</h2>
+        <div class="footer-links">
+          <a href="/#newsletter">The morning brief</a>
+          <a href="/opinion/">WIIGOT columns</a>
+          <a href="/uganda/">All Uganda news</a>
+        </div>
+      </div>
     </div>
-    <div>
-      <h2>News</h2>
-      {newsLinks.map(([label, href]) => <a href={href}>{label}</a>)}
+    <div class="footer-bottom">
+      <span>© {new Date().getFullYear()} WIIGOT Multimedia and Communications Limited</span>
+      <span>Independent stories from Uganda</span>
+      <span>Editorial sample content</span>
     </div>
-    <div>
-      <h2>WIIGOT Studio</h2>
-      <a href="/services/">Media services</a>
-      <a href="/advertise/">Advertising</a>
-    </div>
-    <div>
-      <h2>Explore</h2>
-      <a href="/opinion/">Opinion</a>
-      <a href="/education/">Education</a>
-      <a href="/technology/">Technology</a>
-      <a href="/uganda/">All Uganda news</a>
-    </div>
-  </div>
-  <div class="wrap footer-bottom">
-    <span>© {new Date().getFullYear()} WIIGOT Multimedia and Communications Limited. All rights reserved.</span>
-    <span>Kampala, Uganda · English and Luo</span>
-    <span>Editorial sample content</span>
   </div>
 </footer>
