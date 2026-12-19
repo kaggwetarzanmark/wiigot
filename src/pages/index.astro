@@ -143,45 +143,69 @@ const categoryFeatures = ["politics", "business", "health"]
       </div>
     </section>
 
-    <section class="quote-strip">
-      <div class="wrap">
-        <div class="quote-mark" aria-hidden="true">“</div>
-        <blockquote>Good journalism doesn't just tell you what happened. It helps you understand why it matters.</blockquote>
-        <span>Our editorial promise</span>
-      </div>
-    </section>
-
     <div class="wrap front-extras">
       <section class="front-opinion">
-        <div class="section-head">
-          <h2>Opinion</h2>
+        <div class="opinion-heading">
+          <div>
+            <span class="section-eyebrow">WIIGOT perspectives</span>
+            <h2>Opinion</h2>
+            <p>Ideas and arguments on the issues shaping life in Uganda.</p>
+          </div>
           <a class="view-all" href="/opinion/">All columns <Icon name="arrow-up-right" class="action-icon" /></a>
         </div>
-        <div class="opinion-grid">
-          {opinion.map((story) => (
-            <article class="opinion-card">
-              <span class="opinion-author">{story.author}</span>
-              <h3><a href={`/article/${story.slug}/`}>{story.title}</a></h3>
-              <p>{story.summary}</p>
-              <a class="opinion-read" href={`/article/${story.slug}/`}>Read column <Icon name="arrow-up-right" class="action-icon" /></a>
+        <div class="opinion-layout">
+          {opinion[0] && (
+            <article class="opinion-feature">
+              <span class="opinion-feature-label">Featured column</span>
+              <span class="opinion-author">{opinion[0].author}</span>
+              <h3><a href={`/article/${opinion[0].slug}/`}>{opinion[0].title}</a></h3>
+              <p>{opinion[0].summary}</p>
+              <a class="opinion-read" href={`/article/${opinion[0].slug}/`}>
+                Read column <Icon name="arrow-up-right" class="action-icon" />
+              </a>
             </article>
-          ))}
+          )}
+          <div class="opinion-aside">
+            <blockquote class="editorial-promise">
+              <span class="editorial-quote-mark" aria-hidden="true">“</span>
+              <div>
+                <p>Good journalism doesn't just tell you what happened. It helps you understand why it matters.</p>
+                <cite>Our editorial promise</cite>
+              </div>
+            </blockquote>
+            <div class="opinion-list">
+              {opinion.slice(1).map((story) => (
+                <article class="opinion-item">
+                  <span class="opinion-author">{story.author}</span>
+                  <h3><a href={`/article/${story.slug}/`}>{story.title}</a></h3>
+                  <p>{story.summary}</p>
+                </article>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
 
-      <section class="band front-studio">
-        <span class="section-eyebrow">WIIGOT Studio</span>
-        <h2>Stories, sound and pictures for organisations across Uganda.</h2>
+      <section class="front-studio" aria-labelledby="studio-heading">
+        <div class="studio-intro">
+          <div>
+            <span class="section-eyebrow">WIIGOT Studio · Media services</span>
+            <h2 id="studio-heading">Stories, sound and pictures for organisations across Uganda.</h2>
+            <p>Creative production shaped around your message and audience.</p>
+          </div>
+          <a class="studio-link" href="/services/">
+            Explore media services <Icon name="arrow-up-right" class="action-icon" />
+          </a>
+        </div>
         <div class="studio-grid">
           {mediaServices.slice(0, 3).map((service) => (
             <article class="service-card">
-              <Icon name={service.icon} />
+              <span class="service-icon"><Icon name={service.icon} /></span>
               <h3>{service.title}</h3>
               <p>{service.description}</p>
             </article>
           ))}
         </div>
-        <a class="view-all" href="/services/">Explore media services <Icon name="arrow-up-right" class="action-icon" /></a>
       </section>
     </div>
   </div>
