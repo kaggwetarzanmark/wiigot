@@ -993,7 +993,7 @@ blockquote {
 }
 
 .masthead .brand-logo {
-  width: clamp(170px, 20vw, 245px);
+  width: clamp(145px, 16vw, 195px);
 }
 
 .mast-ad-space {
@@ -1824,7 +1824,7 @@ blockquote {
   }
 
   .masthead .brand-logo {
-    width: clamp(160px, 48vw, 220px);
+    width: clamp(130px, 38vw, 170px);
   }
 
   .nav {
