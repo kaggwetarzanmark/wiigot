@@ -5,7 +5,7 @@ import { getStoriesForSection, mediaServices, sections, stories } from "../data/
 
 const lead = stories[0];
 const sideHeadlines = stories.slice(1, 5);
-const latestStories = stories.slice(5, 11);
+const latestStories = stories.slice(5, 9);
 const trendingStories = stories.slice(11, 15);
 const opinion = getStoriesForSection(sections.find((section) => section.slug === "opinion")).slice(0, 4);
 const categoryFeatures = ["politics", "business", "health"]
@@ -93,6 +93,9 @@ const categoryFeatures = ["politics", "business", "health"]
                 <div class="card-meta">{story.author} · {story.time}</div>
               </article>
             ))}
+          </div>
+          <div class="more-stories">
+            <a href="/uganda/">More stories <span aria-hidden="true">↗</span></a>
           </div>
         </div>
 
