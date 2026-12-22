@@ -947,7 +947,7 @@ blockquote {
 .masthead {
   border-bottom: 1px solid var(--line);
   padding: 18px 0;
-  background: #fff;
+  background: #bec3c6;
 }
 
 .masthead .mast-inner {
@@ -972,7 +972,7 @@ blockquote {
   top: 0;
   z-index: 20;
   border-bottom: 1px solid var(--line);
-  background: rgba(255, 255, 255, 0.97);
+  background: #bec3c6;
 }
 
 .nav {
@@ -1898,7 +1898,7 @@ blockquote {
   margin-top: 44px;
   border-top: 0;
   padding: 48px 0 22px;
-  background: var(--wash);
+  background: #bec3c6;
   color: #3c3737;
 }
 
@@ -2074,7 +2074,7 @@ blockquote {
     overflow: visible;
     border-bottom: 1px solid var(--line);
     padding: 8px 20px 16px;
-    background: white;
+    background: #bec3c6;
     box-shadow: 0 12px 20px rgba(0, 0, 0, 0.08);
   }
 
