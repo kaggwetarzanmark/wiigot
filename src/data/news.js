@@ -1,8 +1,8 @@
 export const stories = [
   {
     slug: "gulu-traders-market-stalls",
-    category: "Northern Uganda",
-    section: "northern-uganda",
+    category: "News",
+    section: "news",
     title: "Gulu traders say new market stalls have cut daily losses",
     image: "/images/gulu-market-stalls.jpg",
     time: "12 min ago",
@@ -150,8 +150,8 @@ export const stories = [
   },
   {
     slug: "lira-drought-hardy-seed",
-    category: "Northern Uganda",
-    section: "northern-uganda",
+    category: "News",
+    section: "news",
     title: "Lira farmers swap tips on drought-hardy seed",
     time: "2 hrs ago",
     summary: "Farmers are sharing practical approaches to selecting seed for changing weather conditions.",
@@ -160,8 +160,8 @@ export const stories = [
   },
   {
     slug: "kitgum-youth-recycled-school-desks",
-    category: "Northern Uganda",
-    section: "northern-uganda",
+    category: "News",
+    section: "news",
     title: "Kitgum youth group turns waste into school desks",
     time: "3 hrs ago",
     summary: "A local initiative is giving discarded materials a second life as furniture for schools.",
@@ -170,8 +170,8 @@ export const stories = [
   },
   {
     slug: "arua-clinic-evening-hours",
-    category: "Northern Uganda",
-    section: "northern-uganda",
+    category: "News",
+    section: "news",
     title: "Arua clinic extends evening hours for mothers",
     time: "5 hrs ago",
     summary: "The extended schedule aims to make maternal health services easier to reach after work.",
@@ -180,8 +180,8 @@ export const stories = [
   },
   {
     slug: "pader-road-repairs-trading-route",
-    category: "Northern Uganda",
-    section: "northern-uganda",
+    category: "News",
+    section: "news",
     title: "Pader road repairs reopen a key trading route",
     time: "8 hrs ago",
     summary: "Repair work has restored access along a route used by residents and local businesses.",
@@ -343,19 +343,19 @@ export const stories = [
 
 export const sections = [
   {
-    slug: "uganda",
-    title: "Uganda",
-    description: "The latest reporting and stories from across Uganda.",
-  },
-  {
-    slug: "northern-uganda",
-    title: "Northern Uganda",
-    description: "News, people and developments from Northern Uganda.",
+    slug: "news",
+    title: "News",
+    description: "The latest WIIGOT news and reporting.",
   },
   {
     slug: "business",
     title: "Business",
     description: "Markets, enterprise and the people shaping Uganda's economy.",
+  },
+  {
+    slug: "oil-and-gas",
+    title: "Oil and Gas",
+    description: "Energy developments, petroleum projects and the communities around them.",
   },
   {
     slug: "politics",
@@ -457,6 +457,6 @@ export const mediaServices = [
 ];
 
 export const getStoriesForSection = (section) => {
-  if (section.slug === "uganda") return stories;
+  if (section.slug === "news") return stories;
   return stories.filter((story) => story.section === section.slug);
 };
